@@ -313,7 +313,12 @@ export default function ProfileScreen() {
                 {activeTab === "posts" && (
                     <View style={styles.postsGrid}>
                         {posts.map((post) => (
-                            <TouchableOpacity key={post._id} style={styles.postItem}>
+                            <TouchableOpacity 
+                                key={post._id} 
+                                style={styles.postItem}
+                                onPress={() => router.push(`/post/${post._id}`)}
+                                data-testid={`post-grid-item-${post._id}`}
+                            >
                                 <Image source={{ uri: `data:image/jpeg;base64,${post.image_base64}` }} style={styles.postImage} />
                             </TouchableOpacity>
                         ))}
