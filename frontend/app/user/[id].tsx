@@ -168,9 +168,14 @@ export default function OtherProfileScreen() {
 
                 <View style={styles.postsGrid}>
                     {posts.map((p) => (
-                        <View key={p._id} style={styles.postItem}>
+                        <TouchableOpacity 
+                            key={p._id} 
+                            style={styles.postItem}
+                            onPress={() => router.push(`/post/${p._id}`)}
+                            data-testid={`post-grid-item-${p._id}`}
+                        >
                             <Image source={{ uri: `data:image/jpeg;base64,${p.image_base64}` }} style={styles.postImage} />
-                        </View>
+                        </TouchableOpacity>
                     ))}
                     {posts.length === 0 && (
                         <View style={styles.emptyState}>
