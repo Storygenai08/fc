@@ -649,6 +649,7 @@ async def get_trending_feed(city: Optional[str] = None, skip: int = 0, limit: in
             promo = await db.promocodes.find_one({"_id": ObjectId(post["promo_code_id"])})
             if promo:
                 post["promo_code"] = promo["code_encrypted"]
+                post["promo_qr_base64"] = promo.get("qr_base64", "")
                 post["offer_description"] = promo["offer_description"]
     
     return posts
