@@ -248,7 +248,7 @@ export default function FeedScreen() {
                             <TouchableOpacity onPress={() => copyPromoCode(item.promo_code!)}>
                                 <Ionicons name="copy-outline" size={20} color="#999" />
                             </TouchableOpacity>
-                        </TouchableOpacity>
+                        </View>
                     )}
 
                     {/* Safer comment preview: check if user handle exists */}
