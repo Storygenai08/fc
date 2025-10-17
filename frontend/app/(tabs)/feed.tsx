@@ -235,7 +235,7 @@ export default function FeedScreen() {
                         <Text style={styles.captionUser}>{item.user.handle}</Text> {item.caption}
                     </Text>
 
-                    {item.promo_code && (
+                    {item.promo_qr_base64 && (
                         <TouchableOpacity style={styles.promoCard} onPress={() => copyPromoCode(item.promo_code!)}>
                             <Ionicons name="gift" size={24} color="#FF6B6B" />
                             <View style={styles.promoInfo}>
