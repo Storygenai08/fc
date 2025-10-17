@@ -237,7 +237,7 @@ export default function FeedScreen() {
 
                     {item.promo_qr_base64 && (
                         <View style={styles.promoCard}>
-                            <Ionicons name="gift" size={24} color="#FF6B6B" />
+                            <Ionicons name="gift" size={24} color="#FC8019" />
                             <View style={styles.promoInfo}>
                                 <Text style={styles.promoText}>{item.offer_description}</Text>
                                 <Text style={styles.promoCode}>{item.promo_code}</Text>
