@@ -512,6 +512,11 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: "bold",
     },
+    promoQR: {
+        width: 80,
+        height: 80,
+        marginTop: 8,
+    },
    
     timestamp: {
         color: "#666",
