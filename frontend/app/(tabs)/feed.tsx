@@ -240,7 +240,10 @@ export default function FeedScreen() {
                             <Ionicons name="gift" size={24} color="#FC8019" />
                             <View style={styles.promoInfo}>
                                 <Text style={styles.promoText}>{item.offer_description}</Text>
-                                <Text style={styles.promoCode}>{item.promo_code}</Text>
+                                <Image 
+                                    source={{ uri: `data:image/png;base64,${item.promo_qr_base64}` }}
+                                    style={styles.promoQR}
+                                />
                             </View>
                             <Ionicons name="copy-outline" size={20} color="#999" />
                         </TouchableOpacity>
