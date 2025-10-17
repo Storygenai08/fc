@@ -118,6 +118,23 @@ def decrypt_promo_code(encrypted_code: str) -> Dict:
     except Exception as e:
         raise HTTPException(status_code=400, detail="Invalid promo code")
 
+def generate_qr_code_base64(data: str) -> str:
+    """Generate QR code from data and return as base64 string"""
+    qr = qrcode.QRCode(
+        version=1,
+        error_correction=qrcode.constants.ERROR_CORRECT_L,
+        box_size=10,
+        border=4,
+    )
+    qr.add_data(data)
+    qr.make(fit=True)
+    
+    img = qr.make_image(fill_color="black", back_color="white")
+    buffered = BytesIO()
+    img.save(buffered, format="PNG")
+    img_str = base64.b64encode(buffered.getvalue()).decode()
+    return img_str
+
 # Pydantic Models
 class UserRegister(BaseModel):
     email: EmailStr
