@@ -413,9 +413,13 @@ async def approve_promo(restaurant_id: str, post_id: str, promo: PromoApprove, c
         post_id
     )
     
-    # Create promo code entry
+    # Generate QR code from encrypted string
+    qr_base64 = generate_qr_code_base64(encrypted_code)
+    
+    # Create promo code entry with QR
     promo_dict = {
         "code_encrypted": encrypted_code,
+        "qr_base64": qr_base64,
         "promoter_foodie_id": post["user_id"],
         "restaurant_id": restaurant_id,
         "post_id": post_id,
@@ -438,7 +442,7 @@ async def approve_promo(restaurant_id: str, post_id: str, promo: PromoApprove, c
         }}
     )
     
-    return {"message": "Promo approved", "encrypted_code": encrypted_code}
+    return {"message": "Promo approved", "encrypted_code": encrypted_code, "qr_base64": qr_base64}
 
 @api_router.post("/restaurants/{restaurant_id}/promo_requests/{post_id}/reject")
 async def reject_promo(restaurant_id: str, post_id: str, current_user: Dict = Depends(get_current_user)):
