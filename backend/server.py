@@ -676,6 +676,14 @@ async def get_following_feed(skip: int = 0, limit: int = 20, current_user: Dict 
                 "user_type": user["user_type"],
                 "image_base64": user.get("image_base64")
             }
+        
+        # Get promo code if approved
+        if post.get("promo_code_id"):
+            promo = await db.promocodes.find_one({"_id": ObjectId(post["promo_code_id"])})
+            if promo:
+                post["promo_code"] = promo["code_encrypted"]
+                post["promo_qr_base64"] = promo.get("qr_base64", "")
+                post["offer_description"] = promo["offer_description"]
     
     return posts
 
