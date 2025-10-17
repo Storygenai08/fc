@@ -41,6 +41,7 @@ interface Post {
         _id?: string
     }
     promo_code?: string
+    promo_qr_base64?: string
     offer_description?: string
     post_type: string
 }
